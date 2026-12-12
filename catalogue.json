@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "base_url": "https://raw.githubusercontent.com/architechfr/textures/main/",
+  "convention": {
+    "normale": "OpenGL (Y+)",
+    "dimensions_m": "surface réelle couverte par une répétition de la texture [largeur, hauteur]",
+    "espace_couleur": "couleur en sRGB ; normale, rugosité et AO en linéaire"
+  },
+  "materiaux": [
+    {
+      "id": "pierre-taille-calcaire-01",
+      "nom": "Pierre de taille calcaire — appareil réglé",
+      "famille": "pierres",
+      "description": "Calcaire clair beige, assises de 30 cm, blocs de 55 à 110 cm, joints de 1 cm, traces de taille.",
+      "dimensions_m": [2.4, 2.4],
+      "resolution_px": 2048,
+      "source": "procédural maison (outils/pierre_taille.py, graine 7)",
+      "licence": "CC0",
+      "cartes": {
+        "couleur": "pierres/pierre-taille-calcaire-01/couleur.jpg",
+        "normale": "pierres/pierre-taille-calcaire-01/normale.jpg",
+        "rugosite": "pierres/pierre-taille-calcaire-01/rugosite.jpg",
+        "ao": "pierres/pierre-taille-calcaire-01/ao.jpg"
+      },
+      "apercu": "pierres/pierre-taille-calcaire-01/apercu.jpg",
+      "tags": ["façade", "calcaire", "haussmannien", "pierre de taille", "clair"]
+    }
+  ]
+}
