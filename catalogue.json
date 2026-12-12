@@ -4,7 +4,10 @@
   "convention": {
     "normale": "OpenGL (Y+)",
     "dimensions_m": "surface réelle couverte par une répétition de la texture [largeur, hauteur]",
-    "espace_couleur": "couleur en sRGB ; normale, rugosité et AO en linéaire"
+    "espace_couleur": "couleur en sRGB ; normale, rugosité et AO en linéaire",
+    "moyenne_lineaire": "teinte moyenne de la carte couleur (RVB linéaire), pour teinter la matière selon la couleur d'origine d'un objet",
+    "antirepetition": "'stochastique' = matière organique, mélange aléatoire de décalages possible ; 'aucune' = appareil régulier, pas de mélange",
+    "groupe": "variantes d'une même matière"
   },
   "materiaux": [
     {
@@ -12,7 +15,10 @@
       "nom": "Pierre de taille calcaire — appareil réglé",
       "famille": "pierres",
       "description": "Calcaire clair beige, assises de 30 cm, blocs de 55 à 110 cm, joints de 1 cm, traces de taille.",
-      "dimensions_m": [2.4, 2.4],
+      "dimensions_m": [
+        2.4,
+        2.4
+      ],
       "resolution_px": 2048,
       "source": "procédural maison (outils/pierre_taille.py, graine 7)",
       "licence": "CC0",
@@ -23,7 +29,368 @@
         "ao": "pierres/pierre-taille-calcaire-01/ao.jpg"
       },
       "apercu": "pierres/pierre-taille-calcaire-01/apercu.jpg",
-      "tags": ["façade", "calcaire", "haussmannien", "pierre de taille", "clair"]
+      "tags": [
+        "façade",
+        "calcaire",
+        "haussmannien",
+        "pierre de taille",
+        "clair"
+      ],
+      "moyenne_lineaire": [
+        0.6039,
+        0.5444,
+        0.423
+      ],
+      "antirepetition": "aucune",
+      "groupe": "pierre-taille-calcaire"
+    },
+    {
+      "id": "pierre-taille-calcaire-02",
+      "nom": "Pierre de taille calcaire — appareil réglé — variante 2",
+      "famille": "pierres",
+      "description": "Calcaire clair beige, assises de 30 cm, blocs de 55 à 110 cm, joints de 1 cm, traces de taille.",
+      "dimensions_m": [
+        2.4,
+        2.4
+      ],
+      "resolution_px": 2048,
+      "source": "procédural maison (outils/pierre_taille.py, graine 21)",
+      "licence": "CC0",
+      "cartes": {
+        "couleur": "pierres/pierre-taille-calcaire-02/couleur.jpg",
+        "normale": "pierres/pierre-taille-calcaire-02/normale.jpg",
+        "rugosite": "pierres/pierre-taille-calcaire-02/rugosite.jpg",
+        "ao": "pierres/pierre-taille-calcaire-02/ao.jpg"
+      },
+      "apercu": "pierres/pierre-taille-calcaire-02/apercu.jpg",
+      "tags": [
+        "façade",
+        "calcaire",
+        "haussmannien",
+        "pierre de taille",
+        "clair"
+      ],
+      "moyenne_lineaire": [
+        0.6098,
+        0.5467,
+        0.4372
+      ],
+      "antirepetition": "aucune",
+      "groupe": "pierre-taille-calcaire"
+    },
+    {
+      "id": "pierre-taille-calcaire-03",
+      "nom": "Pierre de taille calcaire — appareil réglé — variante 3",
+      "famille": "pierres",
+      "description": "Calcaire clair beige, assises de 30 cm, blocs de 55 à 110 cm, joints de 1 cm, traces de taille.",
+      "dimensions_m": [
+        2.4,
+        2.4
+      ],
+      "resolution_px": 2048,
+      "source": "procédural maison (outils/pierre_taille.py, graine 34)",
+      "licence": "CC0",
+      "cartes": {
+        "couleur": "pierres/pierre-taille-calcaire-03/couleur.jpg",
+        "normale": "pierres/pierre-taille-calcaire-03/normale.jpg",
+        "rugosite": "pierres/pierre-taille-calcaire-03/rugosite.jpg",
+        "ao": "pierres/pierre-taille-calcaire-03/ao.jpg"
+      },
+      "apercu": "pierres/pierre-taille-calcaire-03/apercu.jpg",
+      "tags": [
+        "façade",
+        "calcaire",
+        "haussmannien",
+        "pierre de taille",
+        "clair"
+      ],
+      "moyenne_lineaire": [
+        0.617,
+        0.5603,
+        0.4525
+      ],
+      "antirepetition": "aucune",
+      "groupe": "pierre-taille-calcaire"
+    },
+    {
+      "id": "moellons-calcaire-01",
+      "nom": "Moellons calcaires hourdés — joints beurrés",
+      "famille": "pierres",
+      "description": "Mur en moellons calcaires irréguliers (20 à 40 cm), faces bombées, joints de mortier de 2 cm environ, teintes beige à gris clair.",
+      "dimensions_m": [
+        2.4,
+        2.4
+      ],
+      "resolution_px": 2048,
+      "source": "procédural maison (outils/moellons.py, graine 11)",
+      "licence": "CC0",
+      "cartes": {
+        "couleur": "pierres/moellons-calcaire-01/couleur.jpg",
+        "normale": "pierres/moellons-calcaire-01/normale.jpg",
+        "rugosite": "pierres/moellons-calcaire-01/rugosite.jpg",
+        "ao": "pierres/moellons-calcaire-01/ao.jpg"
+      },
+      "apercu": "pierres/moellons-calcaire-01/apercu.jpg",
+      "tags": [
+        "façade",
+        "moellons",
+        "calcaire",
+        "mur ancien",
+        "rural",
+        "clôture"
+      ],
+      "moyenne_lineaire": [
+        0.5115,
+        0.4346,
+        0.3194
+      ],
+      "antirepetition": "stochastique",
+      "groupe": "moellons-calcaire"
+    },
+    {
+      "id": "moellons-calcaire-02",
+      "nom": "Moellons calcaires hourdés — joints beurrés — variante 2",
+      "famille": "pierres",
+      "description": "Mur en moellons calcaires irréguliers (20 à 40 cm), faces bombées, joints de mortier de 2 cm environ, teintes beige à gris clair.",
+      "dimensions_m": [
+        2.4,
+        2.4
+      ],
+      "resolution_px": 2048,
+      "source": "procédural maison (outils/moellons.py, graine 22)",
+      "licence": "CC0",
+      "cartes": {
+        "couleur": "pierres/moellons-calcaire-02/couleur.jpg",
+        "normale": "pierres/moellons-calcaire-02/normale.jpg",
+        "rugosite": "pierres/moellons-calcaire-02/rugosite.jpg",
+        "ao": "pierres/moellons-calcaire-02/ao.jpg"
+      },
+      "apercu": "pierres/moellons-calcaire-02/apercu.jpg",
+      "tags": [
+        "façade",
+        "moellons",
+        "calcaire",
+        "mur ancien",
+        "rural",
+        "clôture"
+      ],
+      "moyenne_lineaire": [
+        0.5208,
+        0.4393,
+        0.3189
+      ],
+      "antirepetition": "stochastique",
+      "groupe": "moellons-calcaire"
+    },
+    {
+      "id": "paves-granit-01",
+      "nom": "Pavés de granit gris — rangées",
+      "famille": "sols",
+      "description": "Pavés granit 11 à 18 cm en rangées de 14 cm, sommets usés et polis, joints sablés.",
+      "dimensions_m": [
+        1.2,
+        1.2
+      ],
+      "resolution_px": 2048,
+      "source": "procédural maison (outils/paves_granit.py, graine 3)",
+      "licence": "CC0",
+      "cartes": {
+        "couleur": "sols/paves-granit-01/couleur.jpg",
+        "normale": "sols/paves-granit-01/normale.jpg",
+        "rugosite": "sols/paves-granit-01/rugosite.jpg",
+        "ao": "sols/paves-granit-01/ao.jpg"
+      },
+      "apercu": "sols/paves-granit-01/apercu.jpg",
+      "tags": [
+        "sol",
+        "pavés",
+        "granit",
+        "rue",
+        "place",
+        "parisien"
+      ],
+      "moyenne_lineaire": [
+        0.2168,
+        0.2062,
+        0.1906
+      ],
+      "antirepetition": "aucune",
+      "groupe": "paves-granit"
+    },
+    {
+      "id": "paves-granit-02",
+      "nom": "Pavés de granit gris — rangées — variante 2",
+      "famille": "sols",
+      "description": "Pavés granit 11 à 18 cm en rangées de 14 cm, sommets usés et polis, joints sablés.",
+      "dimensions_m": [
+        1.2,
+        1.2
+      ],
+      "resolution_px": 2048,
+      "source": "procédural maison (outils/paves_granit.py, graine 15)",
+      "licence": "CC0",
+      "cartes": {
+        "couleur": "sols/paves-granit-02/couleur.jpg",
+        "normale": "sols/paves-granit-02/normale.jpg",
+        "rugosite": "sols/paves-granit-02/rugosite.jpg",
+        "ao": "sols/paves-granit-02/ao.jpg"
+      },
+      "apercu": "sols/paves-granit-02/apercu.jpg",
+      "tags": [
+        "sol",
+        "pavés",
+        "granit",
+        "rue",
+        "place",
+        "parisien"
+      ],
+      "moyenne_lineaire": [
+        0.2228,
+        0.2124,
+        0.1972
+      ],
+      "antirepetition": "aucune",
+      "groupe": "paves-granit"
+    },
+    {
+      "id": "enrobe-01",
+      "nom": "Enrobé bitumineux — chaussée",
+      "famille": "sols",
+      "description": "Enrobé type BBSG 0/10, gravillons apparents, légères taches d'usure.",
+      "dimensions_m": [
+        1.0,
+        1.0
+      ],
+      "resolution_px": 2048,
+      "source": "procédural maison (outils/enrobe.py, graine 5)",
+      "licence": "CC0",
+      "cartes": {
+        "couleur": "sols/enrobe-01/couleur.jpg",
+        "normale": "sols/enrobe-01/normale.jpg",
+        "rugosite": "sols/enrobe-01/rugosite.jpg",
+        "ao": "sols/enrobe-01/ao.jpg"
+      },
+      "apercu": "sols/enrobe-01/apercu.jpg",
+      "tags": [
+        "sol",
+        "route",
+        "bitume",
+        "enrobé",
+        "chaussée",
+        "parking"
+      ],
+      "moyenne_lineaire": [
+        0.0847,
+        0.0842,
+        0.0844
+      ],
+      "antirepetition": "stochastique",
+      "groupe": "enrobe"
+    },
+    {
+      "id": "enrobe-02",
+      "nom": "Enrobé bitumineux — chaussée — variante 2",
+      "famille": "sols",
+      "description": "Enrobé type BBSG 0/10, gravillons apparents, légères taches d'usure.",
+      "dimensions_m": [
+        1.0,
+        1.0
+      ],
+      "resolution_px": 2048,
+      "source": "procédural maison (outils/enrobe.py, graine 17)",
+      "licence": "CC0",
+      "cartes": {
+        "couleur": "sols/enrobe-02/couleur.jpg",
+        "normale": "sols/enrobe-02/normale.jpg",
+        "rugosite": "sols/enrobe-02/rugosite.jpg",
+        "ao": "sols/enrobe-02/ao.jpg"
+      },
+      "apercu": "sols/enrobe-02/apercu.jpg",
+      "tags": [
+        "sol",
+        "route",
+        "bitume",
+        "enrobé",
+        "chaussée",
+        "parking"
+      ],
+      "moyenne_lineaire": [
+        0.0819,
+        0.0814,
+        0.0813
+      ],
+      "antirepetition": "stochastique",
+      "groupe": "enrobe"
+    },
+    {
+      "id": "gazon-01",
+      "nom": "Gazon entretenu",
+      "famille": "sols",
+      "description": "Pelouse tondue vue de dessus, variations de vert, quelques brins secs.",
+      "dimensions_m": [
+        1.0,
+        1.0
+      ],
+      "resolution_px": 2048,
+      "source": "procédural maison (outils/herbe.py, graine 9)",
+      "licence": "CC0",
+      "cartes": {
+        "couleur": "sols/gazon-01/couleur.jpg",
+        "normale": "sols/gazon-01/normale.jpg",
+        "rugosite": "sols/gazon-01/rugosite.jpg",
+        "ao": "sols/gazon-01/ao.jpg"
+      },
+      "apercu": "sols/gazon-01/apercu.jpg",
+      "tags": [
+        "sol",
+        "herbe",
+        "gazon",
+        "pelouse",
+        "espace vert",
+        "jardin"
+      ],
+      "moyenne_lineaire": [
+        0.1011,
+        0.2154,
+        0.0298
+      ],
+      "antirepetition": "stochastique",
+      "groupe": "gazon"
+    },
+    {
+      "id": "gazon-02",
+      "nom": "Gazon entretenu — variante 2",
+      "famille": "sols",
+      "description": "Pelouse tondue vue de dessus, variations de vert, quelques brins secs.",
+      "dimensions_m": [
+        1.0,
+        1.0
+      ],
+      "resolution_px": 2048,
+      "source": "procédural maison (outils/herbe.py, graine 19)",
+      "licence": "CC0",
+      "cartes": {
+        "couleur": "sols/gazon-02/couleur.jpg",
+        "normale": "sols/gazon-02/normale.jpg",
+        "rugosite": "sols/gazon-02/rugosite.jpg",
+        "ao": "sols/gazon-02/ao.jpg"
+      },
+      "apercu": "sols/gazon-02/apercu.jpg",
+      "tags": [
+        "sol",
+        "herbe",
+        "gazon",
+        "pelouse",
+        "espace vert",
+        "jardin"
+      ],
+      "moyenne_lineaire": [
+        0.1013,
+        0.2143,
+        0.0298
+      ],
+      "antirepetition": "stochastique",
+      "groupe": "gazon"
     }
   ]
 }

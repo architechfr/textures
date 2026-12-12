@@ -82,6 +82,11 @@ idx = np.searchsorted(ids, id_bloc)
 t_bloc = np.array([lut_teinte[i] for i in ids], np.float32)[idx]
 a_bloc = np.array([lut_angle[i] for i in ids], np.float32)[idx]
 c_bloc = np.array([lut_clair[i] for i in ids], np.float32)[idx]
+# accidents : blocs remplacés (pierre neuve, plus claire) et blocs encrassés
+REMPLACES, ENCRASSES = 0.08, 0.10
+etat = rng.choice([0, 1, 2], len(ids), p=[1 - REMPLACES - ENCRASSES, REMPLACES, ENCRASSES])[idx]
+neuf = (etat == 1).astype(np.float32)
+sale = (etat == 2).astype(np.float32)
 
 # ---------- Hauteur ----------
 grain = bruit(1.2, 0.3)
@@ -94,7 +99,9 @@ pores = cv2.GaussianBlur(pores, (0, 0), 0.8)
 periode = 0.006 * PX
 stries = 0.5 + 0.5 * np.sin((xx * np.sin(a_bloc) + yy * np.cos(a_bloc)) / periode * 2 * np.pi + 6 * moyen)
 stries = stries * (0.6 + 0.4 * bruit(4, 0.5))
-h_pierre = 0.55 + 0.30 * chanfrein + 0.06 * moyen + 0.05 * grain + 0.025 * stries - 0.06 * pores
+# épaufrures : éclats près des arêtes
+eclat = np.clip((bruit(14, 1.0) - 0.74) * 7, 0, 1) * (1 - chanfrein) ** 0.5
+h_pierre = 0.55 + 0.30 * chanfrein + 0.06 * moyen + 0.05 * grain + 0.025 * stries - 0.06 * pores * (1 - neuf) - 0.14 * eclat
 h_mortier = 0.15 + 0.06 * grain
 hauteur = h_mortier * (1 - est_pierre) + h_pierre * est_pierre
 
@@ -108,7 +115,10 @@ coul *= (0.96 + 0.06 * moyen)[..., None]
 coul *= (0.94 + 0.10 * grain)[..., None]
 coul *= (1 - 0.06 * np.clip(taches - 0.55, 0, 1) * 3)[..., None]
 coul *= (1 - 0.04 * coulures)[..., None]
-coul *= (1 - 0.22 * pores)[..., None]
+coul *= (1 - 0.22 * pores * (1 - neuf))[..., None]
+coul *= (1 + 0.07 * neuf)[..., None]
+coul = coul * (1 - 0.14 * sale[..., None]) + sale[..., None] * np.array([-4, -2, 3], np.float32)
+coul *= (1 + 0.06 * eclat)[..., None]
 coul_m = MORTIER[None, None, :] * (0.92 + 0.12 * grain)[..., None]
 couleur = coul_m * (1 - est_pierre[..., None]) + coul * est_pierre[..., None]
 couleur = np.clip(couleur, 0, 255).astype(np.uint8)
